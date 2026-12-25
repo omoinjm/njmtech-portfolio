@@ -5,6 +5,7 @@ import { getAllSlugs, getPostBySlug } from "@/lib/blog";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
+  serializeJsonLd,
   siteConfig,
 } from "@/utils/seo";
 
@@ -89,13 +90,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateBreadcrumbSchema(breadcrumbs)),
+          __html: serializeJsonLd(generateBreadcrumbSchema(breadcrumbs)),
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(generateArticleSchema(post)),
+          __html: serializeJsonLd(generateArticleSchema(post)),
         }}
       />
 

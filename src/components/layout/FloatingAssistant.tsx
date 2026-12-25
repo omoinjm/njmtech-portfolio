@@ -32,6 +32,7 @@ import { useSpeech } from "@/hooks/use-speech";
 import { useChat } from "@/hooks/use-chat";
 import { useTurnstile } from "@/hooks/use-turnstile";
 import { ChatResponse } from "@/services/ai/types";
+import { OmoiAvatar } from "@/components/layout/OmoiAvatar";
 import { OmoiSprite } from "@/components/layout/OmoiSprite";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import {
@@ -628,7 +629,7 @@ export const FloatingAssistant = () => {
       >
         <span className="gradient-bg absolute inset-0 rounded-full opacity-20 blur-md transition-opacity group-hover:opacity-30" />
         <span className="absolute inset-0 rounded-full border border-white/10" />
-        <OmoiSprite state={omoiState} size="lg" float className="relative" />
+        <OmoiAvatar state={omoiState} />
         {!isOpen && showGuideTip && (
           <span className="absolute -right-0.5 top-0 inline-flex h-3.5 w-3.5 rounded-full border-2 border-background bg-primary" />
         )}

@@ -36,16 +36,14 @@ export async function downloadInvoicePdf(
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = filename;
-  document.body.appendChild(anchor);
   anchor.click();
-  anchor.remove();
   URL.revokeObjectURL(url);
 
   return { ok: true, filename };
 }
 
 export function getPublicInvoicePath(id: string): string {
-  return `/invoice/${id}`;
+  return `/invoice/${encodeURIComponent(id)}`;
 }
 
 export function getPublicInvoiceUrl(id: string, siteUrl: string): string {

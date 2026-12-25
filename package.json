@@ -29,6 +29,7 @@
     "blog:upload": "infisical run -- npx tsx scripts/upload-blog-to-r2.ts",
     "project:screenshots": "infisical run -- npx tsx scripts/capture-project-screenshots.ts",
     "omoi:spritesheet": "npx tsx scripts/build-omoi-spritesheet.ts",
+    "omoi:model": "npx -y sculta-3d@0.4.7 eval --strict --scene --out public/omoi/omoi.glb scripts/omoi/omoi.sculta",
     "sanity:seed": "npx tsx --env-file=.env.local scripts/seed-sanity.ts",
     "worker:sync:dev": "wrangler dev --config workers/vercel-project-sync/wrangler.jsonc --test-scheduled",
     "worker:sync:deploy": "wrangler deploy --config workers/vercel-project-sync/wrangler.jsonc"

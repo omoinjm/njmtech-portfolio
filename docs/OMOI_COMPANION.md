@@ -49,6 +49,20 @@ Atlas spec (matches [Codex pet contract](https://github.com/openai/skills/blob/m
 - `isOpen` → **Ready** vs **Idle**
 - Guide events / session tip → **Guide**
 
+### 3D model (assistant button)
+
+The floating button shows a 3D Omoi; the chat header keeps the sprite. `OmoiAvatar` shows the sprite first, loads `Omoi3D` once the browser is idle, and swaps after the model's first frame.
+
+| State | 3D motion |
+|-------|-----------|
+| **Idle** | Slow breathing, head sway |
+| **Ready** | Faces the user, small head tilt |
+| **Thinking** | Head tilted, hand raised towards chin |
+| **Speaking** | Head bob, light bounce |
+| **Guide** | Arm wave |
+
+The sprite stays when the visitor prefers reduced motion or has data saver on, when WebGL is missing, when the model fails to load, or when the WebGL context is lost.
+
 ---
 
 ## Role 2: Guide helper
@@ -69,6 +83,14 @@ Omoi dispatches the **same `CustomEvent`s** as the footer.
 ---
 
 ## Art pipeline
+
+### 3D model
+
+```bash
+pnpm omoi:model
+```
+
+Builds `public/omoi/omoi.glb` from `scripts/omoi/omoi.sculta` using [Sculta](https://github.com/wrong-nebula/sculta), run through `npx` at a pinned version. It is an authoring tool, not a dependency: commit the `.glb` after changing the script. Keep the group names `head`, `arm_l` and `arm_r`, because `Omoi3D` animates them.
 
 ### Current (interim atlas)
 
@@ -99,6 +121,10 @@ No React changes required — drop-in replacement.
 |------|------|
 | `src/components/layout/FloatingAssistant.tsx` | Omoi UI, chat, guide helper |
 | `src/components/layout/OmoiSprite.tsx` | Codex-style sprite playback |
+| `src/components/layout/OmoiAvatar.tsx` | Chooses 3D or sprite for the button |
+| `src/components/layout/Omoi3D.tsx` | three.js rendering and state poses |
+| `scripts/omoi/omoi.sculta` | 3D model source |
+| `public/omoi/omoi.glb` | Generated 3D model |
 | `src/lib/omoi-states.ts` | State resolution |
 | `src/lib/omoi-sprite.ts` | Atlas constants + state → row map |
 | `scripts/build-omoi-spritesheet.ts` | Interim atlas builder |

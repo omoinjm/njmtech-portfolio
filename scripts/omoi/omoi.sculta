@@ -1,0 +1,84 @@
+# Omoi: chibi figurine for the floating assistant.
+# Z-up, facing -Y (exported as glTF Y-up, facing +Z). Regenerate: pnpm omoi:model
+# Group names (head, arm_l, arm_r, body) are animated by src/components/layout/Omoi3D.tsx.
+
+# --- Head -------------------------------------------------------------------
+skull = sphere(0.5, segs=28, rings=16) | scale(1, 0.94, 0.96) | move(0, 0, 1.25)
+  | mat("skin", color=(0.64, 0.41, 0.29), roughness=0.75)
+ears = sphere(0.1, segs=12, rings=8) | scale(0.6, 0.8, 1.15) | move(0.5, 0.02, 1.16) | mirror(x)
+  | mat("skin", color=(0.64, 0.41, 0.29), roughness=0.75)
+
+eye_whites = sphere(0.1, segs=16, rings=10) | scale(1.1, 0.35, 0.78) | rot(0, 0, 20) | move(0.18, -0.425, 1.16) | mirror(x)
+  | mat("eye_white", color=(0.98, 0.98, 0.98), roughness=0.4)
+pupils = sphere(0.062, segs=14, rings=8) | scale(1, 0.4, 1.12) | rot(0, 0, 18) | move(0.165, -0.458, 1.165) | mirror(x)
+  | mat("ink", color=(0.07, 0.07, 0.09), roughness=0.3)
+brows = box(0.23, 0.06, 0.045) | rot(0, -14, 20) | move(0.18, -0.445, 1.255) | mirror(x)
+  | mat("hair", color=(0.95, 0.94, 0.91), roughness=0.8)
+mouth = box(0.14, 0.04, 0.026, at=(0, -0.392, 0.985))
+  | mat("lip", color=(0.33, 0.17, 0.13), roughness=0.8)
+lolly = tube([(-0.03, -0.38, 0.985), (-0.23, -0.56, 0.92)], r=0.018)
+  | mat("eye_white", color=(0.98, 0.98, 0.98), roughness=0.4)
+
+# Hair: a cap above the band plus rings of outward spikes
+def spike(t, p, l=0.3, r=0.13) = cone(r, 0, l, segs=6) | move(0, 0, 0.42 + l / 2) | rot(0, t, p) | move(0, 0.03, 1.29)
+hair_cap = sphere(0.51, segs=24, rings=14) | scale(1, 0.96, 0.95) | move(0, 0.03, 1.29) | bisect(normal=(0, -0.45, 1), offset=1.27, clear_inner=true)
+  | mat("hair", color=(0.95, 0.94, 0.91), roughness=0.8)
+hair_nape = sphere(0.515, segs=24, rings=14) | scale(1, 0.96, 0.95) | move(0, 0.02, 1.25) | intersect(box(1.4, 0.8, 0.8, at=(0, 0.55, 1.35)))
+  | mat("hair", color=(0.95, 0.94, 0.91), roughness=0.8)
+hair_top = union([spike(0, 0, 0.32)] + [spike(28, 60 * i + 30, 0.32) for i in range(6)])
+  | mat("hair", color=(0.95, 0.94, 0.91), roughness=0.8)
+hair_mid = union([spike(55, 36 * i + 18, 0.3, 0.14) for i in range(10)])
+  | mat("hair", color=(0.95, 0.94, 0.91), roughness=0.8)
+hair_back = union([spike(80, 25 * i + 15, 0.26, 0.13) for i in range(7)] + [spike(108, 25 * i + 27, 0.2, 0.12) for i in range(6)])
+  | mat("hair", color=(0.95, 0.94, 0.91), roughness=0.8)
+
+# Forehead protector
+band = revolve([(0.44, 1.32), (0.5, 1.32), (0.515, 1.36), (0.5, 1.5), (0.485, 1.52), (0.4, 1.52), (0.44, 1.32)], segs=32) | scale(1.02, 0.98, 1)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+plate = box(0.42, 0.07, 0.19) | bevel(all, 0.018) | move(0, -0.495, 1.42)
+  | mat("steel", color=(0.68, 0.73, 0.82), metallic=0.35, roughness=0.35)
+cloud = box(0.13, 0.02, 0.022, at=[(0.05, -0.533, 1.46), (0.0, -0.533, 1.42), (0.045, -0.533, 1.38)]) | add(cyl(0.024, 0.02, segs=12, axis=y, at=(-0.13, -0.533, 1.45)))
+  | mat("ink", color=(0.07, 0.07, 0.09), roughness=0.3)
+knot = sphere(0.09, segs=10, rings=6) | move(0.2, 0.5, 1.4)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+tail_up = cone(0.04, 0.12, 0.34, segs=6) | scale(1, 0.35, 1) | rot(0, 55, 0) | move(0.42, 0.52, 1.5)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+tail_down = cone(0.03, 0.1, 0.4, segs=6) | scale(1, 0.35, 1) | rot(0, 130, 0) | move(0.4, 0.52, 1.24)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+group("head", ["skull", "ears", "eye_whites", "pupils", "brows", "mouth", "lolly", "hair_cap", "hair_nape", "hair_top", "hair_mid", "hair_back", "band", "plate", "cloud", "knot", "tail_up", "tail_down"], pivot=(0, 0, 0.8))
+
+# --- Body -------------------------------------------------------------------
+robe = revolve([(0, 0.2), (0.33, 0.2), (0.34, 0.24), (0.27, 0.5), (0.22, 0.74), (0, 0.78)], segs=24) | scale(1, 0.85, 1)
+  | mat("robe", color=(0.9, 0.9, 0.94), roughness=0.8)
+collar = torus(0.2, 0.085, segs=24, rings=10) | scale(1.1, 1, 0.9) | move(0, 0.01, 0.76)
+  | mat("hood", color=(0.43, 0.46, 0.44), roughness=0.9)
+hood = sphere(0.19, segs=14, rings=8) | scale(1.15, 0.7, 0.9) | move(0, 0.2, 0.68)
+  | mat("hood", color=(0.43, 0.46, 0.44), roughness=0.9)
+belt = revolve([(0.2, 0.4), (0.315, 0.4), (0.3, 0.47), (0.2, 0.47), (0.2, 0.4)], segs=24) | scale(1, 0.86, 1)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+strap = tube([(-0.17, -0.165, 0.72), (-0.05, -0.215, 0.6), (0.1, -0.23, 0.48), (0.17, -0.215, 0.42)], r=0.03)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+legs = cyl(0.1, 0.2, segs=12, at=(0.14, 0, 0.14)) | mirror(x)
+  | mat("cloth_dark", color=(0.16, 0.16, 0.18), roughness=0.85)
+feet = sphere(0.12, segs=14, rings=8) | scale(1, 1.35, 0.6) | move(0.14, -0.04, 0.07) | mirror(x)
+  | mat("ink", color=(0.07, 0.07, 0.09), roughness=0.3)
+
+# Sword across the back, grip over Omoi's right shoulder
+def on_back(m) = m | rot(0, -48, 0) | move(-0.16, 0.34, 0.6)
+scabbard = on_back(box(0.075, 0.05, 0.75, at=(0, 0, -0.12)))
+  | mat("eye_white", color=(0.98, 0.98, 0.98), roughness=0.4)
+grip = on_back(cyl(0.042, 0.5, segs=10, at=(0, 0, 0.5)))
+  | mat("eye_white", color=(0.98, 0.98, 0.98), roughness=0.4)
+grip_wrap = on_back(cyl(0.05, 0.045, segs=10, at=[(0, 0, 0.38 + 0.09 * i) for i in range(5)]))
+  | mat("crimson", color=(0.62, 0.1, 0.18), roughness=0.7)
+group("body", ["robe", "collar", "hood", "belt", "strap", "legs", "feet", "scabbard", "grip", "grip_wrap"], pivot=(0, 0, 0))
+
+# --- Arms (hang down from the shoulder pivot) --------------------------------
+def sleeve(s) = cone(0.115, 0.07, 0.3, segs=14) | rot(0, -22 * s, 0) | move(0.3 * s, 0, 0.55)
+def hand(s) = sphere(0.075, segs=12, rings=8) | move(0.365 * s, 0, 0.385)
+sleeve_l = sleeve(1) | mat("robe", color=(0.9, 0.9, 0.94), roughness=0.8)
+hand_l = hand(1) | mat("skin", color=(0.64, 0.41, 0.29), roughness=0.75)
+sleeve_r = sleeve(-1) | mat("robe", color=(0.9, 0.9, 0.94), roughness=0.8)
+hand_r = hand(-1) | mat("skin", color=(0.64, 0.41, 0.29), roughness=0.75)
+group("arm_l", ["sleeve_l", "hand_l"], pivot=(0.24, 0, 0.68))
+group("arm_r", ["sleeve_r", "hand_r"], pivot=(-0.24, 0, 0.68))
